@@ -1,3 +1,4 @@
+% !LW recipe=latexmk (xelatex)
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=0.7in]{geometry}
 \usepackage{fontspec}
@@ -17,6 +18,7 @@
 %----- Colours --------------------------------------------------------------
 \definecolor{navy}{HTML}{243D70}
 \definecolor{linkblue}{HTML}{0645AD}
+\definecolor{muted}{HTML}{4A4A4A}
 \hypersetup{colorlinks=true,linkcolor=navy,urlcolor=linkblue}
 
 %----- Spacing --------------------------------------------------------------
@@ -24,6 +26,8 @@
 \setlength{\parskip}{4pt}
 \titlespacing*{\section}{0pt}{0.6\baselineskip}{0.2\baselineskip}
 \titleformat{\section}{\vspace{1.5mm}\bfseries\Large\color{navy}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{0.3\baselineskip}{0pt}
+\titleformat{\subsection}{\bfseries\itshape\large\color{navy}}{}{0pt}{}
 
 %----- Custom list environments --------------------------------------------
 \newlist{outerlist}{itemize}{1}
@@ -35,6 +39,20 @@
   itemsep=6pt,     % space between items
   parsep=0pt       % space between paragraphs within items
 }
+
+% works: bold title on its own line, smaller muted info line beneath
+\newlist{worklist}{itemize}{1}
+\setlist[worklist]{%
+  label=\textbullet,
+  leftmargin=1.2em,
+  topsep=3pt,
+  partopsep=0pt,
+  itemsep=7pt,
+  parsep=0pt
+}
+% #2 authors, #3 venue + link; the venue never splits, so on a long author list
+% it moves to its own line as a whole
+\newcommand{\work}[3]{\textbf{#1}\\*[2pt]{\small\textcolor{muted}{#2. \mbox{#3}.}\par}}
 
 \newcommand{\daterange}[3][]{% \daterange[location]{start}{end}
   \hfill \textit{#2 -- #3} \vspace{1mm}
@@ -57,7 +75,7 @@ Conduct research around AI safety and interpretability to better understand, ali
 
 \vspace{4pt}
 \textbf{B.S. in Computer Science \& Mathematics}, Massachusetts Institute of Technology \daterange[Cambridge,~MA]{08/2020}{06/2024}\\
-GPA: 5.0/5.0. Selected Coursework: Quantitative Methods for NLP; Multi-agent Communication; Machine Learning; Advanced Complexity Theory; Fundamentals of Statistics.
+GPA: 5.0/5.0. Researched graph theory and combinatorics with Virginia Vassilevska Williams, then neural network interpretability with Neil Thompson, Jacob Andreas, Max Tegmark, and Ziming Liu.
 
 %--------------------------------------------------------------------------
 \section*{Experiences}
@@ -66,17 +84,20 @@ GPA: 5.0/5.0. Selected Coursework: Quantitative Methods for NLP; Multi-agent Com
 Conducted and published research on situation awareness with Cassidy Laidlaw and Jacob Steinhardt.
 
 \vspace{4pt}
-% TODO
+\textbf{Research Collaboration}, Anthropic \daterange{06/2025}{09/2025}\\
+Measuring and understanding reward hacking with Nicholas Carlini, resulting in ImpossibleBench.
+
+\vspace{4pt}
 \textbf{Research Scientist}, Pika Labs / Mellis Inc. \daterange[Palo Alto,~CA]{06/2024}{01/2025}\\
-Developed and improved large-scale video generation models. Contributed to Pika~1.5 and led the release of Pika~2.0.
+Developed and improved large-scale video generation models. Contributed to Pika~1.5 and led Pika~2.0.
 
-\vspace{4pt}
-\textbf{Deep Learning Undergraduate Researcher}, MIT \daterange[Cambridge,~MA]{08/2022}{06/2024}\\
-Worked on interpreting and understanding neural networks with Neil Thompson, Jacob Andreas, Max Tegmark, and Ziming Liu.
+% \vspace{4pt}
+% \textbf{Deep Learning Undergraduate Researcher}, MIT \daterange[Cambridge,~MA]{08/2022}{06/2024}\\
+% Interpreting neural networks with Neil Thompson, Jacob Andreas, Max Tegmark, and Ziming Liu.
 
-\vspace{4pt}
-\textbf{Theoretical Computer Science Undergraduate Researcher}, MIT \daterange[Cambridge,~MA]{10/2021}{05/2022}\\
-Member of research team guided by Virginia Vassilevska Williams. Co-discovered new results in graph theory and combinatorics, leading to several publications.
+% \vspace{4pt}
+% \textbf{Theoretical Computer Science Undergraduate Researcher}, MIT \daterange[Cambridge,~MA]{10/2021}{05/2022}\\
+% Graph theory and combinatorics research with Virginia Vassilevska Williams.
 
 % \vspace{4pt}
 % \textbf{Participant}, {CBAI Winter Machine Learning Bootcamp} \daterange[Cambridge,~MA]{01/2023}{02/2023}\\
@@ -84,7 +105,70 @@ Member of research team guided by Virginia Vassilevska Williams. Co-discovered n
 
 \vspace{4pt}
 \textbf{Algo Developer Intern}, Hudson River Trading \daterange[New York,~NY]{05/2023}{08/2023}\\
-Conducted market and algorithmic research; project featured in \href{https://www.hudsonrivertrading.com/hrtbeat/intern-spotlight-2023-hrt-ai-labs-summer-projects/}{intern spotlights}.
+Conducted market and algorithmic research. Project featured in \href{https://www.hudsonrivertrading.com/hrtbeat/intern-spotlight-2023-hrt-ai-labs-summer-projects/}{intern spotlights}.
+
+%--------------------------------------------------------------------------
+\section*{Selected Works}
+\raggedright
+\interlinepenalty=10000
+
+\subsection*{Reward Hacking}
+\begin{worklist}
+\item \work{ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases}
+  {Ziqian Zhong, Aditi Raghunathan, Nicholas Carlini}
+  {ICLR 2026~(\href{https://proceedings.iclr.cc/paper_files/paper/2026/file/ca688eb14e29701a11bdba6633186328-Paper-Conference.pdf}{Link})}
+\item \work{Hodoscope: Unsupervised Monitoring for AI Misbehaviors}
+  {Ziqian Zhong, Shashwat Saxena, Aditi Raghunathan}
+  {Preprint, 2026~(\href{https://arxiv.org/abs/2604.11072}{Link})}
+\item \work{Hardening Agent Benchmarks with Adversarial Hacker-Fixer Loops}
+  {Ziqian Zhong, Ivgeni Segal, Ivan Bercovich, Shashwat Saxena, Kexun Zhang, Aditi Raghunathan}
+  {Preprint, 2026~(\href{https://arxiv.org/abs/2606.08960}{Link})}
+\item \work{Baiting monitorable reward hacks}
+  {Ziqian Zhong, Lawrence Feng, Gaurav R. Ghosal, Jiangqi Dai, Aditi Raghunathan}
+  {LessWrong, 2026~(\href{https://www.lesswrong.com/posts/ujPKfLtpXbzyz7ayN/baiting-monitorable-reward-hacks}{Link})}
+\end{worklist}
+
+\subsection*{Model Behavior and Evaluation}
+\begin{worklist}
+\item \work{User Awareness in Frontier Models}
+  {Ziqian Zhong, Aditi Raghunathan, Cassidy Laidlaw, Jacob Steinhardt}
+  {Transluce Blog, August 2026~(\href{https://transluce.org/user-awareness}{Link})}
+\item \work{Regularization Amplifies Subliminal Learning}
+  {Lawrence Feng, Jacob Mitchell Springer, Gaurav R. Ghosal, Ziqian Zhong, Aditi Raghunathan}
+  {Preprint, 2026~(\href{https://arxiv.org/abs/2611.10397}{Link})}
+\item \work{Model self-identification could be subliminally transferred}
+  {Ziqian Zhong}
+  {LessWrong, 2026~(\href{https://www.lesswrong.com/posts/cb5quszpxCbFDGk68/model-self-identification-could-be-subliminally-transferred}{Link})}
+\item \work{Self-reward can elicit diverse model personas}
+  {Ziqian Zhong}
+  {LessWrong, 2026~(\href{https://www.lesswrong.com/posts/LBKjnyKDEwEJ45Wjf/self-reward-can-elicit-diverse-model-personas}{Link})}
+\item \work{LLMs are below chance on TASTE once a shortcut is removed}
+  {Ziqian Zhong}
+  {LessWrong, 2026~(\href{https://www.lesswrong.com/posts/tpKE33scJGzqYKEBW/llms-are-below-chance-on-taste-once-a-shortcut-is-removed}{Link})}
+\end{worklist}
+
+\subsection*{Interpretability}
+\begin{worklist}
+\item \work{The Clock and the Pizza: Two Stories in Mechanistic Explanation of Neural Networks}
+  {Ziqian Zhong*, Ziming Liu*, Max Tegmark, Jacob Andreas}
+  {NeurIPS~2023 (Oral)~(\href{https://proceedings.neurips.cc/paper_files/paper/2023/file/56cbfbf49937a0873d451343ddc8c57d-Paper-Conference.pdf}{Link})}
+\item \work{Pando: Do Interpretability Methods Work When Models Won't Explain Themselves?}
+  {Ziqian Zhong, Aashiq Muhamed, Mona T. Diab, Virginia Smith, Aditi Raghunathan}
+  {COLM 2026~(\href{https://arxiv.org/abs/2604.11061}{Link})}
+\item \work{Watch the Weights: Unsupervised monitoring and control of fine-tuned LLMs}
+  {Ziqian Zhong, Aditi Raghunathan}
+  {ICLR 2026~(\href{https://proceedings.iclr.cc/paper_files/paper/2026/file/79ee64e62fd3ee763961ce3d6aed4971-Paper-Conference.pdf}{Link})}
+\item \work{Spurious probes as a black-box alternative to activation probing}
+  {Ziqian Zhong}
+  {LessWrong, 2026~(\href{https://www.lesswrong.com/posts/gZh6txHhp8sm832sE/spurious-probes-as-a-black-box-alternative-to-activation}{Link})}
+\end{worklist}
+
+\subsection*{Algorithms}
+\begin{worklist}
+\item \work{On Problems Related to Unbounded SubsetSum: A Unified Combinatorial Approach}
+  {Mingyang Deng*, Xiao Mao*, Ziqian Zhong*}
+  {SODA~2023~(\href{https://epubs.siam.org/doi/10.1137/1.9781611977554.ch114}{Link})}
+\end{worklist}
 
 %--------------------------------------------------------------------------
 \section*{Invited Talks}
@@ -94,27 +178,6 @@ Conducted market and algorithmic research; project featured in \href{https://www
 \item \textbf{Let's talk about reward hacking}. MIT AI alignment (MAIA), 2025.
 \item \textbf{Can we fix reward hacking?} Carnegie Mellon AI Safety Initiative (CASI), 2026.
 \item \textbf{How can we stop reward seekers?} Jane Street Research Symposium, 2026.
-\end{outerlist}
-
-%--------------------------------------------------------------------------
-\section*{Selected Works}
-\begin{outerlist}
-\raggedright
-\interlinepenalty=10000
-\item \textbf{User Awareness in Frontier Models}. Ziqian Zhong, Aditi Raghunathan, Cassidy Laidlaw, Jacob Steinhardt. Transluce Blog, August 2026~(\href{https://transluce.org/user-awareness}{Link}).
-\item \textbf{Hardening Agent Benchmarks with Adversarial Hacker-Fixer Loops}. Ziqian Zhong, Ivgeni Segal, Ivan Bercovich, Shashwat Saxena, Kexun Zhang, Aditi Raghunathan. Preprint, 2026~(\href{https://arxiv.org/abs/2606.08960}{Link}).
-\item \textbf{Hodoscope: Unsupervised Monitoring for AI Misbehaviors}. Ziqian Zhong, Shashwat Saxena, Aditi Raghunathan. Preprint, 2026~(\href{https://arxiv.org/abs/2604.11072}{Link}).
-\item \textbf{ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases}. Ziqian Zhong, Aditi Raghunathan, Nicholas Carlini. ICLR 2026~(\href{https://proceedings.iclr.cc/paper_files/paper/2026/file/ca688eb14e29701a11bdba6633186328-Paper-Conference.pdf}{Link}).
-\item \textbf{Pando: Do Interpretability Methods Work When Models Won't Explain Themselves?}. Ziqian Zhong, Aashiq Muhamed, Mona T. Diab, Virginia Smith, Aditi Raghunathan. COLM 2026~(\href{https://arxiv.org/abs/2604.11061}{Link}).
-\item \textbf{Model self-identification could be subliminally transferred}. Ziqian Zhong. LessWrong, July 2026~(\href{https://www.lesswrong.com/posts/cb5quszpxCbFDGk68/model-self-identification-could-be-subliminally-transferred}{Link}).
-\item \textbf{Spurious probes as a black-box alternative to activation probing}. Ziqian Zhong. LessWrong, September 2026~(\href{https://www.lesswrong.com/posts/gZh6txHhp8sm832sE/spurious-probes-as-a-black-box-alternative-to-activation}{Link}).
-\item \textbf{Watch the Weights: Unsupervised monitoring and control of fine-tuned LLMs}. Ziqian Zhong, Aditi Raghunathan. ICLR 2026~(\href{https://proceedings.iclr.cc/paper_files/paper/2026/file/79ee64e62fd3ee763961ce3d6aed4971-Paper-Conference.pdf}{Link}).
-\item \textbf{Base Models Look Human To AI Detectors}. Yixuan Even Xu, Ziqian Zhong, Aditi Raghunathan, Fei Fang, J. Zico Kolter. Preprint, 2026~(\href{https://arxiv.org/abs/2605.19516}{Link}).
-\item \textbf{Early Data Exposure Improves Robustness to Subsequent Fine-Tuning}. Lawrence Feng, Gaurav R. Ghosal, Jacob Mitchell Springer, Ziqian Zhong, Aditi Raghunathan. COLM 2026~(\href{https://arxiv.org/abs/2605.12705}{Link}).
-\item \textbf{Algorithmic Capabilities of Random Transformers}. Ziqian Zhong, Jacob Andreas. NeurIPS~2024~(\href{https://papers.nips.cc/paper_files/paper/2024/file/bccdd196d798a51a4961989984a9ed4a-Paper-Conference.pdf}{Link}).
-\item \textbf{The Clock and the Pizza: Two Stories in Mechanistic Explanation of Neural Networks}. Ziqian Zhong*, Ziming Liu*, Max Tegmark, Jacob Andreas. NeurIPS~2023 (Oral)~(\href{https://proceedings.neurips.cc/paper_files/paper/2023/file/56cbfbf49937a0873d451343ddc8c57d-Paper-Conference.pdf}{Link}).
-\item \textbf{Grokking as Compression: A Nonlinear Complexity Perspective}. Ziming Liu, Ziqian Zhong, Max Tegmark. NeurIPS~2023 UniReps Workshop~(\href{https://arxiv.org/abs/2310.05918}{Link}).
-\item \textbf{On Problems Related to Unbounded SubsetSum: A Unified Combinatorial Approach}. Mingyang Deng*, Xiao Mao*, Ziqian Zhong*. SODA~2023~(\href{https://epubs.siam.org/doi/10.1137/1.9781611977554.ch114}{Link}).
 \end{outerlist}
 
 %--------------------------------------------------------------------------
